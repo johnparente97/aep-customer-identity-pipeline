@@ -29,24 +29,46 @@ A lightweight, dependency-free JavaScript simulation that models the AEP Identit
 -   [**Identity Map**](docs/identity-map.md): Technical deep-dive into namespaces (ECID, Email, CRM ID) and graph logic.
 -   [**Stitching Scenarios**](docs/stitching-scenarios.md): Walkthrough of core user journeys (Prospect vs. Customer).
 
-## Getting Started
+## Technical Framework & Implementation
 
-### Prerequisites
-- Node.js (for running the simulation)
+### Framework Simulation
+This project does **not** rely on external SDKs or frameworks. Instead, it simulates the architectural framework of **Adobe Experience Platform (AEP)** using vanilla JavaScript (Node.js runtime).
 
-### Running the Simulation
-Execute the identity flow script to observe the profile transitions in real-time logs:
+*   **Language**: JavaScript (ES6+)
+*   **Runtime**: Node.js
+*   **Dependencies**: None (Zero-dependency implementation for transparency)
+*   **Concept**: Simulates the *Identity Graph* logic found in enterprise Customer Data Platforms (CDPs).
+
+### Application Logical Flow
+1.  **Identity Service**: Generates deterministic and probabilistic IDs.
+2.  **Profile Store**: In-memory object representing the Real-Time Customer Profile.
+3.  **Event Processor**: Handles "Login" events to trigger identity resolution.
+
+## Usage Instructions
+
+This is a console-based simulation application. Follow the steps below to run the lifecycle demo locally.
+
+### 1. Prerequisites
+Ensure you have **Node.js** installed on your machine.
+Check by running:
+```bash
+node -v
+```
+
+### 2. execution
+Navigate to the project root directory and run the simulation script:
 
 ```bash
+# Run the simulation
 node simulation/identity-flow.js
 ```
 
-### Expected Output
-You will observe the console logs tracing the lifecycle of a user:
-1.  **Generation**: A new 38-char ECID is assigned.
-2.  **Navigation**: Anonymous state is logged.
-3.  **Authentication**: User provides credentials.
-4.  **Stitching**: The system outputs the final, merged Identity Map containing ECID, Email, and CRM ID.
+### 3. Understanding the Output
+The application acts as a CLI logger, printing the state of the user profile at each stage:
+*   **Phase 1 [Anonymous]**: You will see a profile with only an `ECID` and `status: "anonymous"`.
+*   **Phase 2 [Login Event]**: Logs will show an attempt to authenticate with `email` and `crmId`.
+*   **Phase 3 [Stitched]**: The final profile will show a merged `identityMap` containing all three identifiers linked together, with `status: "known"`.
 
----
-*This project is a conceptual demonstration for educational and architectural planning purposes. It does not contain production banking data.*
+## Application Link
+*   **Simulation Entry Point**: [simulation/identity-flow.js](simulation/identity-flow.js) - This file contains the executable application logic.
+
